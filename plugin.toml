@@ -1,0 +1,44 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-pokeapi-pokemon"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "PokeAPI Pokemon subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-pokeapi-pokemon"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "pokeapi.pokemon/list",
+  "pokeapi.pokemon/get",
+  "pokeapi.pokemon/schema",
+  "health/check",
+]
+subject_kinds = ["pokeapi.pokemon"]
+
+[[env]]
+key = "POKEAPI_API_URL"
+description = "Optional PokeAPI API base URL. Defaults to https://pokeapi.co/api/v2."
+required = false
+
+[[env]]
+key = "POKEAPI_OFFSET"
+description = "Optional Pokemon list offset. Defaults to 0."
+required = false
+
+[[env]]
+key = "POKEAPI_LIMIT"
+description = "Optional maximum Pokemon count from 1 to 25. Defaults to 25."
+required = false
+
+[[env]]
+key = "POKEAPI_LOCAL_QUERY"
+description = "Optional local text query applied to Pokemon after fetch."
+required = false
